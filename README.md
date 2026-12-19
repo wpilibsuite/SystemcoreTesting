@@ -32,7 +32,7 @@ Systemcore units originally shipped to teams during the initial FRC Alpha test a
 
 ### Tooling
 
-- [2027 Alpha 8 WPILib Installer](https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8)
+- [2027 Beta 1 WPILib Installer](https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta)
 - [2027 Driver Station](https://github.com/wpilibsuite/FirstDriverStation-Public)
 - [OS Releases, Toolchain, Package Examples, Cross-Compilation Examples](https://github.com/LimelightVision/systemcore-os-public)
 - Limelight Hardware Manager 2.0.13 - [Windows](https://downloads.limelightvision.io/software/LimelightHardwareManagerSetup2_0_13.exe) | [macOS (Apple Silicon)](https://downloads.limelightvision.io/software/LimelightHardwareManager-macOS-AppleSilicon2_0_13.dmg) | [macOS (Intel)](https://downloads.limelightvision.io/software/LimelightHardwareManager-macOS-Intel2_0_13.dmg) | [Linux x86_64 AppImage](https://downloads.limelightvision.io/software/LimelightHardwareManager-x86_64_2_0_13.AppImage.zip) | [Linux ARM64 AppImage BETA](https://downloads.limelightvision.io/software/LimelightHardwareManager-aarch64_2_0_13.AppImage.zip)
@@ -54,7 +54,7 @@ Systemcore units originally shipped to teams during the initial FRC Alpha test a
 ### Other
 
 * [AdvantageScope 2027 Beta](AdvantageScope.md)
-* [Elastic 2027 Alpha](Elastic.md)
+* [Elastic 2027 Beta](Elastic.md)
 
 ### Software Compatibility
 
@@ -63,6 +63,7 @@ Systemcore units originally shipped to teams during the initial FRC Alpha test a
 | <= 9 | v2027.0.0-alpha-1 or v2027.0.0-alpha-2 | Compatible | Not compatible |
 |10-13 |  v2027.0.0-alpha-5/6 | Compatible\* | Compatible |
 | >= 14 | >= v2027.0.0-alpha-7/8 | Compatible\* | Compatible |
+| = 2027.1.x | = v2027.1-x.x | Not Compatible | Compatible |
 
 \* The NI Driver Station will continue to function with all currently released Systemcore images. Some newer Driver Station features (for example, OpMode selection and Alerts) are only available in the 2027 Driver Station and require Systemcore images >= 10 and WPILib >= v2027.0.0-alpha-5.
 
@@ -71,20 +72,20 @@ Systemcore units originally shipped to teams during the initial FRC Alpha test a
 
 #### Third Party Library Compatibility by WPILib Version
 
-| Library | WPILib v2027.0.0-alpha-2 | WPILib v2027.0.0-alpha-5/6 |  WPILib v2027.0.0-alpha-7/8
-|---|---|---|---|
-| CTRE Phoenix 6 | 25.90.0-alpha-1 or 25.90.0-alpha-2 | v26.50.0-alpha-1 | v26.70.0-alpha-2 |
-| REVLib | v2027.0.0-alpha-1 | v2027.0.0-alpha-2 | v2027.0.0-alpha-7 |
-| ReduxLib | v2027.0.0-alpha-2 | v2027.0.0-alpha-6 | v2027.0.0-alpha-7p1 |
-| PathPlannerLib | 2027.0.0-alpha-2 | v2027.0.0-alpha-3 | v2027.0.0-alpha-4.1 |
-| PhotonLib | 2027.0.0-alpha-2 | :x: | latest dev release |
-| ChoreoLib | 2027.0.0-alpha-1 | :x: | v2027.0.0-alpha-3 |
-| AdvantageKit | v27.0.0-alpha-3 | v27.0.0-alpha-4 | v27.0.0-alpha-5 to v27.0.0-alpha-7 |
-| ThriftyLib | :x: | v2027.0.0-alpha-1 | 2027.0.0-alpha-5 |
-| LimelightLib2 | LimelightHelpers | [LimelightLib-alpha-5-6](https://limelightvision.github.io/limelightlib-public/LimelightLib-alpha5-6.json) | [LimelightLib-alpha7](https://limelightvision.github.io/limelightlib-public/LimelightLib-alpha7.json) |
-| YAMS | :x: | :x: | 2026.11.24 |
-| YAGSL | :x: | :x: | 2026.11.24 |
-| Grapple | :x: | :x: | 27.0.0 |
+| Library | WPILib v2027.0.0-alpha-2 | WPILib v2027.0.0-alpha-5/6 |  WPILib v2027.0.0-alpha-7/8 | WPILib 2027.1-1.x |
+|---|---|---|---|---|
+| CTRE Phoenix 6 | 25.90.0-alpha-1 or 25.90.0-alpha-2 | v26.50.0-alpha-1 | v26.70.0-alpha-2 | |
+| REVLib | v2027.0.0-alpha-1 | v2027.0.0-alpha-2 | v2027.0.0-alpha-7 | |
+| ReduxLib | v2027.0.0-alpha-2 | v2027.0.0-alpha-6 | v2027.0.0-alpha-7p1 | |
+| PathPlannerLib | 2027.0.0-alpha-2 | v2027.0.0-alpha-3 | v2027.0.0-alpha-4.1 | |
+| PhotonLib | 2027.0.0-alpha-2 | :x: | latest dev release | |
+| ChoreoLib | 2027.0.0-alpha-1 | :x: | v2027.0.0-alpha-3 | |
+| AdvantageKit | v27.0.0-alpha-3 | v27.0.0-alpha-4 | v27.0.0-alpha-5 to v27.0.0-alpha-7 | |
+| ThriftyLib | :x: | v2027.0.0-alpha-1 | 2027.0.0-alpha-5 | |
+| LimelightLib2 | LimelightHelpers | [LimelightLib-alpha-5-6](https://limelightvision.github.io/limelightlib-public/LimelightLib-alpha5-6.json) | [LimelightLib-alpha7](https://limelightvision.github.io/limelightlib-public/LimelightLib-alpha7.json) | Included in WPILib |
+| YAMS | :x: | :x: | 2026.11.24 | |
+| YAGSL | :x: | :x: | 2026.11.24 | |
+| Grapple | :x: | :x: | 27.0.0 | |
 
 - :x: — No compatible release currently available for this WPILib version.
 
