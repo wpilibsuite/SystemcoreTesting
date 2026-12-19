@@ -5,7 +5,7 @@ This repository is for Alpha and Beta testing of the Systemcore, Motioncore, and
 Note that all updated documentation for 2027 WPILib changes, new features, etc. can be found on the '2027' version of the WPILib Docs site: https://docs.wpilib.org/en/latest/
 
 > [!IMPORTANT]
-> Software posted here is Alpha software, and is not compatible with the Control Hub or roboRIO.
+> Software posted here is Alpha/Beta software, and is not compatible with the Control Hub or roboRIO.
 
 [Systemcore Specification PDF](https://downloads.limelightvision.io/documents/systemcore_specifications_june15_2025_alpha.pdf)
 
@@ -16,13 +16,13 @@ Note that all updated documentation for 2027 WPILib changes, new features, etc. 
 [A301 Details](A301.md)
 
 
-## Alpha vs Beta Systemcore units
+## Alpha vs Beta/Production Systemcore units
 
-Systemcore units originally shipped to teams during the initial FRC Alpha test are Alpha Systemcore units.  Units shipped to FTC Alpha testing teams are Beta Systemcore units.
+Systemcore units originally shipped to teams during the initial FRC Alpha test are Alpha Systemcore units.  Units shipped to FTC Alpha testing teams are Beta Systemcore units. Units received by FRC teams either in the KOP or from FIRST are Production Systemcore units
 
-| Alpha Systemcore | Beta Systemcore |
-|---|---|
-| ![SystemcoreTopHousing](https://ik.imagekit.io/llimi/controlsystem/tophousingcrop) | <img width="800" alt="image" src="https://github.com/user-attachments/assets/82149596-f0b2-470d-be5e-3c5dd2cd9cc0" /> |
+| Alpha Systemcore | Beta Systemcore | Production Systemcore |
+|---|---|---|
+| ![SystemcoreTopHousing](https://ik.imagekit.io/llimi/controlsystem/tophousingcrop) | <img width="800" alt="image" src="https://github.com/user-attachments/assets/82149596-f0b2-470d-be5e-3c5dd2cd9cc0" /> | |
 
 > [!NOTE]
 > Alpha units do not have port labels:
@@ -134,7 +134,7 @@ For Beta units, the only way to power is through the MicroFit Pwr/Bridge port. I
 
 If your Systemcore is running image 12 or later, you should flash your device using the web based OTA (over-the-air) update feature. To do this, follow these steps.
 
-1. Download the latest .llupdate release from the [systemcore-os-public repository](https://github.com/LimelightVision/systemcore-os-public). Make sure to grab the correct one for your hardware revision (alpha or beta).
+1. Download the latest .llupdate release from the [systemcore-os-public repository](https://github.com/LimelightVision/systemcore-os-public). Make sure to grab the correct one for your hardware revision. Alpha boards use Alpha images, Beta and Production boards use Beta images.
 2. Navigate to the web dashboard at http://robot.local/configure
 3. Scroll to the bottom. There will be a button to select the image to flash.
 4. Once selected, the system will give you the option of what to save during the update. We recommend keeping everything.
@@ -146,11 +146,11 @@ Update to the latest stable release of the Limelight Hardware Manager to get sta
 
 For Alpha units, if the USB-C port is attached before power is applied, Systemcore will boot into flash mode.
 
-For Beta units, hold down the Config button while powering the unit with USB connected to boot Systemcore into flash mode.
+For Beta/Production units, hold down the Config button while powering the unit with USB connected to boot Systemcore into flash mode.
 
 [Systemcore Flash Tutorial Video (60s)](https://player.vimeo.com/video/1095423117)
 
-1. Download the latest release from the [systemcore-os-public repository](https://github.com/LimelightVision/systemcore-os-public). Make sure to grab the correct one for your hardware revision (alpha or beta)
+1. Download the latest release from the [systemcore-os-public repository](https://github.com/LimelightVision/systemcore-os-public). Make sure to grab the correct one for your hardware revision. Alpha boards use Alpha images, Beta and Production boards use Beta images.
 2. Make sure the latest Limelight Hardware Manager is installed (see [Tooling](#tooling) above)
 3. Open Limelight Hardware Manager
 3. Navigate to the Flash OS Tab
@@ -176,7 +176,7 @@ For Beta units, hold down the Config button while powering the unit with USB con
 
 1. Boot and establish connectivity with your Systemcore
 2. Ensure WPILib 2027 has been installed
-3. Open '2027_alpha8 WPILib VS Code'
+3. Open '2027 WPILib VS Code'
 4. Make a new WPILib project as you normally would, and make sure to set the correct team number during the project creation step
 5. Deploy the project as you normally would
 6. The Driver Station should reflect the presence of robot code:
@@ -224,4 +224,4 @@ The I2C pinout does not match that of the roboRIO. Cables such as https://www.re
 
 On Alpha units, the IO signal pins have a 4.7K pulldown resistor. Limit switches will need to short the SIGNAL pin to the +3.3V pin on Systemcore.
 
-On Beta units, the IO signal pins have a pull-up configuration, matching the roboRIO and Control/Expansion Hub.
+On Beta and Production units, the IO signal pins have a pull-up configuration, matching the roboRIO and Control/Expansion Hub.
