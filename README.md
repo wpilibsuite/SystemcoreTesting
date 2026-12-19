@@ -5,7 +5,7 @@ This repository is for Alpha and Beta testing of the Systemcore, Motioncore, and
 Note that all updated documentation for 2027 WPILib changes, new features, etc. can be found on the '2027' version of the WPILib Docs site: https://docs.wpilib.org/en/latest/
 
 > [!IMPORTANT]
-> Software posted here is Alpha software, and is not compatible with the Control Hub or roboRIO.
+> Software posted here is Alpha/Beta software, and is not compatible with the Control Hub or roboRIO.
 
 [Systemcore Specification PDF](https://downloads.limelightvision.io/documents/systemcore_specifications_june15_2025_alpha.pdf)
 
@@ -16,13 +16,13 @@ Note that all updated documentation for 2027 WPILib changes, new features, etc. 
 [A301 Details](A301.md)
 
 
-## Alpha vs Beta Systemcore units
+## Alpha vs Beta/Production Systemcore units
 
-Systemcore units originally shipped to teams during the initial FRC Alpha test are Alpha Systemcore units.  Units shipped to FTC Alpha testing teams are Beta Systemcore units.
+Systemcore units originally shipped to teams during the initial FRC Alpha test are Alpha Systemcore units.  Units shipped to FTC Alpha testing teams are Beta Systemcore units. Units received by FRC teams either in the KOP or from FIRST are Production Systemcore units
 
-| Alpha Systemcore | Beta Systemcore |
-|---|---|
-| ![SystemcoreTopHousing](https://ik.imagekit.io/llimi/controlsystem/tophousingcrop) | <img width="800" alt="image" src="https://github.com/user-attachments/assets/82149596-f0b2-470d-be5e-3c5dd2cd9cc0" /> |
+| Alpha Systemcore | Beta Systemcore | Production Systemcore |
+|---|---|---|
+| ![SystemcoreTopHousing](https://ik.imagekit.io/llimi/controlsystem/tophousingcrop) | <img width="800" alt="image" src="https://github.com/user-attachments/assets/82149596-f0b2-470d-be5e-3c5dd2cd9cc0" /> | |
 
 > [!NOTE]
 > Alpha units do not have port labels:
@@ -32,7 +32,7 @@ Systemcore units originally shipped to teams during the initial FRC Alpha test a
 
 ### Tooling
 
-- [2027 Alpha 8 WPILib Installer](https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8)
+- [2027 Beta 1 WPILib Installer](https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta)
 - [2027 Driver Station](https://github.com/wpilibsuite/FirstDriverStation-Public)
 - [OS Releases, Toolchain, Package Examples, Cross-Compilation Examples](https://github.com/LimelightVision/systemcore-os-public)
 - Limelight Hardware Manager 2.0.13 - [Windows](https://downloads.limelightvision.io/software/LimelightHardwareManagerSetup2_0_13.exe) | [macOS (Apple Silicon)](https://downloads.limelightvision.io/software/LimelightHardwareManager-macOS-AppleSilicon2_0_13.dmg) | [macOS (Intel)](https://downloads.limelightvision.io/software/LimelightHardwareManager-macOS-Intel2_0_13.dmg) | [Linux x86_64 AppImage](https://downloads.limelightvision.io/software/LimelightHardwareManager-x86_64_2_0_13.AppImage.zip) | [Linux ARM64 AppImage BETA](https://downloads.limelightvision.io/software/LimelightHardwareManager-aarch64_2_0_13.AppImage.zip)
@@ -63,28 +63,29 @@ Systemcore units originally shipped to teams during the initial FRC Alpha test a
 | <= 9 | v2027.0.0-alpha-1 or v2027.0.0-alpha-2 | Compatible | Not compatible |
 |10-13 |  v2027.0.0-alpha-5/6 | Compatible\* | Compatible |
 | >= 14 | >= v2027.0.0-alpha-7/8 | Compatible\* | Compatible |
+| = 2027.1.x | = v2027.1-x.x | Not Compatible | Compatible |
 
-\* The NI Driver Station will continue to function with all currently released Systemcore images. Some newer Driver Station features (for example, OpMode selection and Alerts) are only available in the 2027 Driver Station and require Systemcore images >= 10 and WPILib >= v2027.0.0-alpha-5.
+\* The NI Driver Station will only function with Alpha images. Beta and later will require the 2027 Driver Station. Some newer Driver Station features (for example, OpMode selection and Alerts) are only available in the 2027 Driver Station and require Systemcore images >= 10 and WPILib >= v2027.0.0-alpha-5.
 
 > [!IMPORTANT]
 > If you plan to use Systemcore at an offseason event, check with the offseason event to see if the version of FMS they are using is compatible with the FIRST Driver Station or not.
 
 #### Third Party Library Compatibility by WPILib Version
 
-| Library | WPILib v2027.0.0-alpha-2 | WPILib v2027.0.0-alpha-5/6 |  WPILib v2027.0.0-alpha-7/8
-|---|---|---|---|
-| CTRE Phoenix 6 | 25.90.0-alpha-1 or 25.90.0-alpha-2 | v26.50.0-alpha-1 | v26.70.0-alpha-2 |
-| REVLib | v2027.0.0-alpha-1 | v2027.0.0-alpha-2 | v2027.0.0-alpha-7 |
-| ReduxLib | v2027.0.0-alpha-2 | v2027.0.0-alpha-6 | v2027.0.0-alpha-7p1 |
-| PathPlannerLib | 2027.0.0-alpha-2 | v2027.0.0-alpha-3 | v2027.0.0-alpha-4.1 |
-| PhotonLib | 2027.0.0-alpha-2 | :x: | latest dev release |
-| ChoreoLib | 2027.0.0-alpha-1 | :x: | v2027.0.0-alpha-3 |
-| AdvantageKit | v27.0.0-alpha-3 | v27.0.0-alpha-4 | v27.0.0-alpha-5 to v27.0.0-alpha-7 |
-| ThriftyLib | :x: | v2027.0.0-alpha-1 | 2027.0.0-alpha-5 |
-| LimelightLib2 | LimelightHelpers | [LimelightLib-alpha-5-6](https://limelightvision.github.io/limelightlib-public/LimelightLib-alpha5-6.json) | [LimelightLib-alpha7](https://limelightvision.github.io/limelightlib-public/LimelightLib-alpha7.json) |
-| YAMS | :x: | :x: | 2026.11.24 |
-| YAGSL | :x: | :x: | 2026.11.24 |
-| Grapple | :x: | :x: | 27.0.0 |
+| Library | WPILib v2027.0.0-alpha-2 | WPILib v2027.0.0-alpha-5/6 |  WPILib v2027.0.0-alpha-7/8 | WPILib 2027.1-1.x |
+|---|---|---|---|---|
+| CTRE Phoenix 6 | 25.90.0-alpha-1 or 25.90.0-alpha-2 | v26.50.0-alpha-1 | v26.70.0-alpha-2 | :x: |
+| REVLib | v2027.0.0-alpha-1 | v2027.0.0-alpha-2 | v2027.0.0-alpha-7 | :x: |
+| ReduxLib | v2027.0.0-alpha-2 | v2027.0.0-alpha-6 | v2027.0.0-alpha-7p1 | :x: |
+| PathPlannerLib | 2027.0.0-alpha-2 | v2027.0.0-alpha-3 | v2027.0.0-alpha-4.1 | :x: |
+| PhotonLib | 2027.0.0-alpha-2 | :x: | latest dev release | :x: |
+| ChoreoLib | 2027.0.0-alpha-1 | :x: | v2027.0.0-alpha-3 | :x: |
+| AdvantageKit | v27.0.0-alpha-3 | v27.0.0-alpha-4 | v27.0.0-alpha-5 to v27.0.0-alpha-7 | :x: |
+| ThriftyLib | :x: | v2027.0.0-alpha-1 | 2027.0.0-alpha-5 | |
+| LimelightLib2 | LimelightHelpers | [LimelightLib-alpha-5-6](https://limelightvision.github.io/limelightlib-public/LimelightLib-alpha5-6.json) | [LimelightLib-alpha7](https://limelightvision.github.io/limelightlib-public/LimelightLib-alpha7.json) | Included in WPILib |
+| YAMS | :x: | :x: | 2026.11.24 | :x: |
+| YAGSL | :x: | :x: | 2026.11.24 | :x: |
+| Grapple | :x: | :x: | 27.0.0 | :x: |
 
 - :x: — No compatible release currently available for this WPILib version.
 
@@ -133,7 +134,7 @@ For Beta units, the only way to power is through the MicroFit Pwr/Bridge port. I
 
 If your Systemcore is running image 12 or later, you should flash your device using the web based OTA (over-the-air) update feature. To do this, follow these steps.
 
-1. Download the latest .llupdate release from the [systemcore-os-public repository](https://github.com/LimelightVision/systemcore-os-public). Make sure to grab the correct one for your hardware revision (alpha or beta).
+1. Download the latest .llupdate release from the [systemcore-os-public repository](https://github.com/LimelightVision/systemcore-os-public). Make sure to grab the correct one for your hardware revision. Alpha boards use Alpha images, Beta and Production boards use Beta images.
 2. Navigate to the web dashboard at http://robot.local/configure
 3. Scroll to the bottom. There will be a button to select the image to flash.
 4. Once selected, the system will give you the option of what to save during the update. We recommend keeping everything.
@@ -145,11 +146,11 @@ Update to the latest stable release of the Limelight Hardware Manager to get sta
 
 For Alpha units, if the USB-C port is attached before power is applied, Systemcore will boot into flash mode.
 
-For Beta units, hold down the Config button while powering the unit with USB connected to boot Systemcore into flash mode.
+For Beta/Production units, hold down the Config button while powering the unit with USB connected to boot Systemcore into flash mode.
 
 [Systemcore Flash Tutorial Video (60s)](https://player.vimeo.com/video/1095423117)
 
-1. Download the latest release from the [systemcore-os-public repository](https://github.com/LimelightVision/systemcore-os-public). Make sure to grab the correct one for your hardware revision (alpha or beta)
+1. Download the latest release from the [systemcore-os-public repository](https://github.com/LimelightVision/systemcore-os-public). Make sure to grab the correct one for your hardware revision. Alpha boards use Alpha images, Beta and Production boards use Beta images.
 2. Make sure the latest Limelight Hardware Manager is installed (see [Tooling](#tooling) above)
 3. Open Limelight Hardware Manager
 3. Navigate to the Flash OS Tab
@@ -175,7 +176,7 @@ For Beta units, hold down the Config button while powering the unit with USB con
 
 1. Boot and establish connectivity with your Systemcore
 2. Ensure WPILib 2027 has been installed
-3. Open '2027_alpha8 WPILib VS Code'
+3. Open '2027 WPILib VS Code'
 4. Make a new WPILib project as you normally would, and make sure to set the correct team number during the project creation step
 5. Deploy the project as you normally would
 6. The Driver Station should reflect the presence of robot code:
@@ -223,4 +224,4 @@ The I2C pinout does not match that of the roboRIO. Cables such as https://www.re
 
 On Alpha units, the IO signal pins have a 4.7K pulldown resistor. Limit switches will need to short the SIGNAL pin to the +3.3V pin on Systemcore.
 
-On Beta units, the IO signal pins have a pull-up configuration, matching the roboRIO and Control/Expansion Hub.
+On Beta and Production units, the IO signal pins have a pull-up configuration, matching the roboRIO and Control/Expansion Hub.
