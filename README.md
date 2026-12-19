@@ -74,18 +74,18 @@ Systemcore units originally shipped to teams during the initial FRC Alpha test a
 
 | Library | WPILib v2027.0.0-alpha-2 | WPILib v2027.0.0-alpha-5/6 |  WPILib v2027.0.0-alpha-7/8 | WPILib 2027.1-1.x |
 |---|---|---|---|---|
-| CTRE Phoenix 6 | 25.90.0-alpha-1 or 25.90.0-alpha-2 | v26.50.0-alpha-1 | v26.70.0-alpha-2 | |
-| REVLib | v2027.0.0-alpha-1 | v2027.0.0-alpha-2 | v2027.0.0-alpha-7 | |
-| ReduxLib | v2027.0.0-alpha-2 | v2027.0.0-alpha-6 | v2027.0.0-alpha-7p1 | |
-| PathPlannerLib | 2027.0.0-alpha-2 | v2027.0.0-alpha-3 | v2027.0.0-alpha-4.1 | |
-| PhotonLib | 2027.0.0-alpha-2 | :x: | latest dev release | |
-| ChoreoLib | 2027.0.0-alpha-1 | :x: | v2027.0.0-alpha-3 | |
-| AdvantageKit | v27.0.0-alpha-3 | v27.0.0-alpha-4 | v27.0.0-alpha-5 to v27.0.0-alpha-7 | |
+| CTRE Phoenix 6 | 25.90.0-alpha-1 or 25.90.0-alpha-2 | v26.50.0-alpha-1 | v26.70.0-alpha-2 | :x: |
+| REVLib | v2027.0.0-alpha-1 | v2027.0.0-alpha-2 | v2027.0.0-alpha-7 | :x: |
+| ReduxLib | v2027.0.0-alpha-2 | v2027.0.0-alpha-6 | v2027.0.0-alpha-7p1 | :x: |
+| PathPlannerLib | 2027.0.0-alpha-2 | v2027.0.0-alpha-3 | v2027.0.0-alpha-4.1 | :x: |
+| PhotonLib | 2027.0.0-alpha-2 | :x: | latest dev release | :x: |
+| ChoreoLib | 2027.0.0-alpha-1 | :x: | v2027.0.0-alpha-3 | :x: |
+| AdvantageKit | v27.0.0-alpha-3 | v27.0.0-alpha-4 | v27.0.0-alpha-5 to v27.0.0-alpha-7 | :x: |
 | ThriftyLib | :x: | v2027.0.0-alpha-1 | 2027.0.0-alpha-5 | |
 | LimelightLib2 | LimelightHelpers | [LimelightLib-alpha-5-6](https://limelightvision.github.io/limelightlib-public/LimelightLib-alpha5-6.json) | [LimelightLib-alpha7](https://limelightvision.github.io/limelightlib-public/LimelightLib-alpha7.json) | Included in WPILib |
-| YAMS | :x: | :x: | 2026.11.24 | |
-| YAGSL | :x: | :x: | 2026.11.24 | |
-| Grapple | :x: | :x: | 27.0.0 | |
+| YAMS | :x: | :x: | 2026.11.24 | :x: |
+| YAGSL | :x: | :x: | 2026.11.24 | :x: |
+| Grapple | :x: | :x: | 27.0.0 | :x: |
 
 - :x: — No compatible release currently available for this WPILib version.
 
