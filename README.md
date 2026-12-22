@@ -51,6 +51,7 @@ Systemcore units originally shipped to teams during the initial FRC Alpha test a
 * [YASS (YAGSL/YAMS)](YASS.md)
 * [Grapple Robotics](Grapple.md)
 * [Redux Robotics](Redux.md)
+* [Lumyn Labs](LumynLabs.md)
 
 ### Other
 
@@ -87,6 +88,7 @@ Systemcore units originally shipped to teams during the initial FRC Alpha test a
 | YAMS | :x: | :x: | 2026.11.24 | :x: |
 | YAGSL | :x: | :x: | 2026.11.24 | :x: |
 | Grapple | :x: | :x: | 27.0.0 | :x: |
+| Lumyn Labs | :x: | :x: | v2027.0.0-alpha-1 to v2027.0.0-alpha-3 | v2027.1.0-beta-1 |
 
 - :x: — No compatible release currently available for this WPILib version.
 
