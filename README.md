@@ -62,12 +62,12 @@ Systemcore units originally shipped to teams during the initial FRC Alpha test a
 
 | Systemcore Alpha/Beta Image Version | WPILib | NI Driver Station | 2027 Driver Station |
 |---:|---|---|---|
-| <= 9 | v2027.0.0-alpha-1 or v2027.0.0-alpha-2 | Compatible | Not compatible |
-|10-13 |  v2027.0.0-alpha-5/6 | Compatible\* | Compatible |
-| >= 14 | >= v2027.0.0-alpha-7/8 | Compatible\* | Compatible |
-| = 2027.1.x | = v2027.1-x.x | Not Compatible | Compatible |
+| <= 9 | v2027.0.0-alpha-1/2 | Compatible | Not compatible |
+| 10-13 | v2027.0.0-alpha-5/6 | Compatible\* | <= v2027.0.0-alpha-6 |
+| 14-18 | v2027.0.0-alpha-7/8 | Compatible\* | v2027.0.0-alpha-7/8 |
+| 2027.1.x | v2027.1-x.x | **Not compatible** | v2027.1.0-beta |
 
-\* The NI Driver Station will only function with Alpha images. Beta and later will require the 2027 Driver Station. Some newer Driver Station features (for example, OpMode selection and Alerts) are only available in the 2027 Driver Station and require Systemcore images >= 10 and WPILib >= v2027.0.0-alpha-5.
+\* Some newer Driver Station features (for example, OpMode selection and Alerts) are only available in the 2027 Driver Station.
 
 > [!IMPORTANT]
 > If you plan to use Systemcore at an offseason event, check with the offseason event to see if the version of FMS they are using is compatible with the FIRST Driver Station or not.
