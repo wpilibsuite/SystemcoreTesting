@@ -76,7 +76,7 @@ Systemcore units originally shipped to teams during the initial FRC Alpha test a
 
 | Library | WPILib v2027.0.0-alpha-2 | WPILib v2027.0.0-alpha-5/6 |  WPILib v2027.0.0-alpha-7/8 | WPILib 2027.1-1.x |
 |---|---|---|---|---|
-| CTRE Phoenix 6 | 25.90.0-alpha-1 or 25.90.0-alpha-2 | v26.50.0-alpha-1 | v26.70.0-alpha-2 | :x: |
+| CTRE Phoenix 6 | 25.90.0-alpha-1 or 25.90.0-alpha-2 | v26.50.0-alpha-1 | v26.70.0-alpha-2 | v27.0.0-beta-1 |
 | REVLib | v2027.0.0-alpha-1 | v2027.0.0-alpha-2 | v2027.0.0-alpha-7 | :x: |
 | ReduxLib | v2027.0.0-alpha-2 | v2027.0.0-alpha-6 | v2027.0.0-alpha-7p1 | :x: |
 | PathPlannerLib | 2027.0.0-alpha-2 | v2027.0.0-alpha-3 | v2027.0.0-alpha-4.1 | :x: |
