@@ -11,22 +11,15 @@ Due to the volatile nature of versions and breaking changes, the below list is p
 
 ### WPILib to Phoenix 6 API
 
-- WPILib `2027_alpha7` compatible releases
-  - Phoenix 6 `26.70.0-alpha-2`
-- WPILib `2027_alpha5` compatible releases
-  - Phoenix 6 `26.50.0-alpha-1`
-- WPILib `2027_alpha1` and `2027_alpha2` compatible releases
-  - Phoenix 6 `25.90.0-alpha-1`
-  - Phoenix 6 `25.90.0-alpha-2`
+- WPILib `2027.1-1` compatible releases
+  - Phoenix 6 `27.0.0-beta-1`
+- The alpha releases are no longer supported
 
 ### Phoenix 6 API to Firmware
 
-- `26.70.0-alpha-2` compatible Phoenix 6 firmware
-  - Firmware `26.70.X`
-- `26.50.0-alpha-1` compatible Phoenix 6 firmware
-  - Firmware `26.X` (any 2026 firmware release)
-- `25.90.0-alpha-1` and `25.90.0-alpha-2` compatible Phoenix 6 firmware
-  - Firmware `25.90.0.0`
+- `27.0.0-beta-1` compatible Phoenix 6 firmware
+  - Firmware `27.0.X`
+- The alpha releases are no longer supported
 
 ## Python Usage
 
@@ -34,7 +27,7 @@ It is highly recommended to explicitly pin the Python dependency in your `projec
 
 ```toml
 requires = [
-    "phoenix6==26.70.0a2"
+    "phoenix6==27.0.0b1"
 ]
 ```
 
@@ -43,13 +36,11 @@ requires = [
 * Vendordep: Select from the vendor JSON repository in VS Code
 
 * canivore-usb Package
-  * WPILib `2027_alpha7`
-    * Any 17: [canivore-usb_1.18_systemcoreos_alphabeta_17](https://ctre.download/files/systemcore/canivore-usb_1.18_systemcoreos_alphabeta_17.ipk)
-    * Beta 14 / Any 15: [canivore-usb_1.18_systemcoreos_beta_14](https://ctre.download/files/systemcore/canivore-usb_1.18_systemcoreos_beta_14.ipk)
-    * Alpha 14: [canivore-usb_1.18_systemcoreos_alpha_14](https://ctre.download/files/systemcore/canivore-usb_1.18_systemcoreos_alpha_14.ipk)
-    * Starting in this release, only one IPK is necessary for the CANivore
-  * WPILib `2027_alpha5`: [canivore-usb-kernel_1.18_aarch](https://ctre.download/files/systemcore/canivore-usb-kernel_1.18_aarch64.ipk) and [canivore-usb_1.16_aarch64](https://ctre.download/files/systemcore/canivore-usb_1.16_aarch64.ipk)
-    * Install canivore-usb-kernel, then canivore-usb
+  * Systemcore OS `2027.1`: [canivore-usb_1.18_systemcoreos_27.1](https://ctre.download/files/systemcore/canivore-usb_1.18_systemcoreos_27.1.ipk)
+
+* ctre-canfd Experimental Package
+  * Systemcore OS `2027.1`: [ctre-canfd_1.0_systemcoreos_27.1](https://ctre.download/files/systemcore/ctre-canfd_1.0_systemcoreos_27.1.ipk)
+  * Warning: For users using features that require CAN FD on the S2 port or taking advantage of the increase in bandwidth, we recommend having a CANivore® readily available. This allows the CAN bus to be transferred over in the event that something goes wrong with the experimental CAN FD support.
 
 * Phoenix Tuner X Preview
   * Windows: [Microsoft Store](https://apps.microsoft.com/detail/9n17ns6nm06v) (can be installed alongside the stable Phoenix Tuner X)
@@ -71,10 +62,13 @@ private final TalonFX m_motor = new TalonFX(0, new CANBus(CANPort.CAN_S2));
 
 The Phoenix6-Examples repo has branches for the following releases:
 
-* `26.70.0-alpha-2`: [2027_alpha7](https://github.com/CrossTheRoadElec/Phoenix6-Examples/tree/2027_alpha7)
-* `26.50.0-alpha-1`: [2027_alpha5](https://github.com/CrossTheRoadElec/Phoenix6-Examples/tree/2027_alpha5)
+* `27.0.0-beta-1`: [2027_beta1](https://github.com/CrossTheRoadElec/Phoenix6-Examples/tree/2027_beta1)
 
 ## Changelog
+
+### 27.0.0-beta-1
+
+Changelog is available [here](https://api.ctr-electronics.com/changelog#20271223). Supported by Phoenix Tuner X Preview 2027.0.X (see [downloads](#downloads)).
 
 ### 26.70.0-alpha-2
 
