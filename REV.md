@@ -1,4 +1,4 @@
-# REV Alpha Software for 2027
+# REV Beta Software for 2027
 
 > [!NOTE]
 > If you are testing the A301, see [A301.md](A301.md) for everything you need: firmware downloads, version compatibility, and getting started with the API.
@@ -11,15 +11,74 @@ REVLib should be available in the vendor dependencies of WPILib VS Code, but you
 https://software-metadata.revrobotics.com/REVLib-2027.json
 ```
 
-[Offline Install](https://github.com/REVrobotics/REV-Software-Binaries/releases/download/revlib-2027.0.0-alpha-9/REVLib-offline-v2027.0.0-alpha-9.zip)
+[Offline Install](https://github.com/REVrobotics/REV-Software-Binaries/releases/download/revlib-2027.0.0-beta-1/REVLib-offline-v2027.0.0-beta-1.zip)
 
 Refer to [WPILib Docs](https://docs.wpilib.org/en/latest/docs/software/vscode-overview/3rd-party-libraries.html) about installing 3rd party libraries.
+
+> [!IMPORTANT]
+> REVLib 2027.0.0-beta-1 requires WPILib 2027.1-1 or later
 
 > [!NOTE]
 > REVLib version requirements for A301 firmware are listed in [A301.md](A301.md).
 
 <details>
 <summary>Changelog</summary>
+
+### REVLib v2027.0.0-beta-1
+
+#### Major Changes
+
+- [REVLib] Updates to WPILib 2027.1
+- [REVLib] Adds Windows ARM64 (`windowsarm64`) builds
+- [SPARK] Adds support for SPARK Lite: `SparkLite`, `SparkLiteConfig`, and `SparkLiteConfigAccessor`
+  - Configuring a feature or feedback sensor that SPARK Lite does not have returns `kParamUnsupportedByDevice` or `kFeedbackSensorUnsupportedByDevice`
+- [SPARK] Reworks simulation to run the real SPARK firmware on WPILib's simulated CAN bus and clock.
+  - Adds `REVPlant`: built-in flywheel, elevator, arm, and motor-shaft models, set with `SparkSim.setPlant()` and loaded with `setLoad()`
+  - Adds `REVSim` for the shared simulated battery, CAN bus, sensor noise, and stepping
+  - Adds `SensorNoise` and `SensorLink` to add noise to simulated sensors or drive them from another quantity
+  - Adds `SparkSim.getState()` and `SparkSim.setBusFidelity()`
+  - Adds `REVSimExtension` (JUnit) and `rev::sim::REVSimTest` (GoogleTest) for deterministic simulation tests
+  - Adds REVLib device windows to WPILib's simulation GUI, and a websocket for external tools
+
+#### Breaking Changes
+
+- [REVLib] Removes `disable()` from SPARK and A301 devices, following its removal from WPILib's `MotorController`. Use `setThrottle(0)` or `stopMotor()` instead.
+- [REVLib] Replaces the `Presets` classes with the `MotorPreset` and `EncoderPreset` enums
+  - For example, `SparkMaxConfig.Presets.REV_NEO` is now `MotorPreset.kREV_NEO`
+  - `REV_SplineEncoder` is now `kREV_MAXSplineEncoder`
+- [SPARK] Moves features that SPARK Lite does not have from the `SparkBase` classes to the new `SparkExtended`, `SparkExtendedConfig`, and `SparkExtendedConfigAccessor`, which SPARK MAX and SPARK Flex use. Code that reaches these through a `SparkBase`, `SparkBaseConfig`, or `SparkBaseConfigAccessor` reference must use the `SparkExtended` equivalent.
+  - Affects absolute encoders, analog sensors, limit switches, secondary current limits, and the smart current free limit and limit RPM
+  - Call these config methods before any `SparkBaseConfig` method in a chain: `config.smartCurrentLimit(40, 20).inverted(true)`
+- [SPARK] `SparkBaseConfig` can no longer be instantiated. Use `SparkMaxConfig`, `SparkFlexConfig`, or `SparkLiteConfig` instead.
+- [SPARK] Changes `SparkSim` to work with the new simulation
+  - Adds `iterate(AngularVelocity)` and `iterate(AngularVelocity, Angle)`, and deprecates `iterate(double, double, double)`, which now ignores `vbus` and `dt`. Tests must step WPILib's simulated time.
+  - Removes `setAppliedOutput()`, `setPosition()`, `setVelocity()`, and `setMotorCurrent()`
+  - Deprecates getters such as `getAppliedOutput()` and `getVelocity()`. Read these values from the SPARK itself instead.
+  - A simulated SPARK with no model now spins its motor's bare shaft when commanded. Use `REVPlant.none()` to keep it still.
+- [SPARK] Removes `SparkSimFaultManager`, `NoiseGenerator`, and `MovingAverageFilterSim`
+- [SPARK] Removes simulated sensor methods that did not reach the device: `setInverted()`, `getInverted()`, `setZeroOffset()`, `getZeroOffset()`, `SparkLimitSwitchSim.getEnabled()`, and `SparkAnalogSensorSim`'s `setPosition()`, `setVelocity()`, and `iterate()`
+
+#### Other Changes
+
+- [SPARK] `configureAsync()` now returns an error when the configuration is invalid for the device, instead of `kOk`
+- [SPARK] `apply()` on SPARK configs now returns the config's own type, fixing chained calls that silently dropped settings
+- [SPARK] Fixes `measurementPeriod()` on `AlternateEncoderConfig` and `ExternalEncoderConfig` applying half the requested period. Remove any workaround that doubled the value.
+- [SPARK] Fixes deprecated `AbsoluteEncoderConfig.zeroCentered(false)` enabling zero centering
+- [SPARK] Java: Fixes `SparkAnalogSensor.getVelocity()` returning the voltage instead of the velocity
+- [SPARK] Fixes status frames still being polled after a SPARK is closed
+- [SPARK] Fixes leaked resources when a SPARK constructor throws
+- [Encoder] Adds `dutyCycleRangeOffset()` to `DetachedEncoderConfig` and deprecates `dutyCycleZeroCentered()`
+- [Encoder] Adds absolute encoder average depth configuration to `DetachedEncoderConfig`
+- [Encoder] Java: Adds `DetachedEncoderAccessor.getCountsPerRevolution()` and `DetachedEncoder.Faults.hasReset`
+- [Encoder] Java: Fixes `DetachedEncoderAccessor.getVelocityAverageDepth()` returning the absolute encoder's average depth
+- [Encoder] Fixes the hardware major version reported by `getFirmwareVersion()`
+- [Encoder] Refreshes cached status periods when the device's configuration changes
+- [Servo Hub] Java: Fixes `getStickyWarnings()` and `hasStickyWarning()` reporting active warnings instead of sticky ones
+- [Servo Hub] C++: Fixes `ServoHubConfigAccessor::channel()` returning the first Servo Hub's channels when using more than one
+- [Servo Hub] Fixes `ServoHubSimFaultManager` not applying most simulated faults and warnings
+- [StatusLogger] Logs the simulated CAN bus in simulation once `start()` is called
+- [REVLib] Fixes error messages accumulating every earlier error
+- [REVLib] Fixes a deadlock when a device is destroyed while an error is being printed
 
 ### REVLib v2027.0.0-alpha-9
 
@@ -91,12 +150,83 @@ Refer to [WPILib Docs](https://docs.wpilib.org/en/latest/docs/software/vscode-ov
 
 ## Hardware Client 2
 
-[RHC2 for Desktop](https://rhc2.revrobotics.com/download/download.html)
+REV Hardware Client 2 (RHC2) is used to configure, update, and test REV devices. Download the desktop client here: [RHC2 for Desktop](https://rhc2.revrobotics.com/download/download.html)
 
-[RHC2 IPK for Systemcore](https://rhc2.revrobotics.com/download/debian/rev-robotics-rev-hardware-client_1.4.4_arm64.ipk) - Install this by clicking "Add Package" on the home screen of Systemcore and selecting this file. It will take a minute or so to start up.
+### Installing on Systemcore
+
+RHC2 can also run directly on Systemcore, giving you access to the devices connected to it.
+
+#### From the desktop client (recommended)
+
+With your computer connected to the Systemcore (via ethernet, wifi, or usb-c), open the "Local Devices" menu in the desktop client and click "Install" next to your Systemcore:
+
+![rhc2 systemcore install](img/rhc2_systemcore_install.png)
+
+After installing, open the same menu and click "Connect" to use the Systemcore's RHC2 from your desktop client. Alternatively, access the Systemcore's RHC2 webpage from its homepage.
+
+#### Manual install
+
+Download the [RHC2 IPK for Systemcore](https://rhc2.revrobotics.com/download/debian/rev-robotics-rev-hardware-client_1.6.1_arm64.ipk), then click "Add Package" on the home screen of Systemcore and select the file. It will take a minute or so to start up.
 
 <details>
 <summary>Changelog</summary>
+
+## RHC2 1.6.1
+
+- Improves FTC device detection reliability
+- Fixes the application not starting on Linux after installing the .deb
+- Fixes SPARK Lite showing up as an A301 when in bootloader mode
+- Fixes Expansion Hub firmware version sometimes showing as N/A
+- Fixes failed Expansion Hub firmware updates over USB showing as complete
+- Fixes keyboard navigation not working within FTC Log Viewer utility
+
+## RHC2 1.6.0
+
+- Adds support for SPARK Lite
+- Adds CAN Monitor utility for inspecting raw CAN traffic
+- Adds a setpoint monitor to the SPARK and A301 run tabs to display data without using the Telemetry tab
+- Adds shortcuts to jump to relevant parts of the app to improve quality of life
+- Adds restore defaults button to the A301 configuration tab
+- Adds configuration import/export to the A301 configuration tab
+- Fixes FTC device cards not showing the "Update Available" badge until the device drawer is opened
+- Fixes the update button showing "Install" instead of "Re-install" when the current and selected firmware versions are the same
+- Fixes Systemcore showing up as a roboRIO
+- Fixes a white border appearing around the window when opening a device on Windows
+
+## RHC2 1.5.0
+
+- Switches from JCEF to Electron for the desktop application for various general improvements:
+  - Adds option to match application theme with system theme
+  - Improves UI redrawing when resizing the window
+  - Improves startup time
+  - Improves splash screen
+  - Improves experience when trying to open a second instance of the application by focusing the first instance
+  - Fixes user getting flashbanged on startup if application is set to dark mode
+
+## RHC2 1.4.7
+
+- Adds a System theme option that follows the computer's light/dark mode
+- Improves the remote connection menu
+- Improves CPU and memory usage on Systemcore while idle
+- Changes the default theme to dark mode
+- Changes startup to always open on local devices instead of reconnecting to the last remote host
+- Changes update, release notes, DFU driver, and remote version prompts to notifications instead of popups
+- Changes the update prompt on Systemcore connected to the internet to show manual update instructions instead of failing silently
+- Fixes Driver Station and Robot Controller app updates failing when downgrading or replacing a differently signed app
+
+## RHC2 1.4.6
+
+- Adds Control Hub, Driver Hub, and Android phone logs to issue reports (optional)
+- Fixes Expansion Hub firmware updates failing on macOS
+- Fixes Expansion Hubs appearing twice on macOS
+
+## RHC2 1.4.5
+
+- Adds parameter refresh mechanism when configuration is changed externally e.g. via a robot program or mode button press for SPARK, MAXSpline Encoder, and A301 (requires compatible firmware)
+- Fixes downloads and issue reports failing on Windows computers whose network filter or security software inspects HTTPS
+- Fixes Control Hub not being detected when its active robot configuration includes an Expansion Hub that isn't connected
+- Fixes the app being unable to connect to REV USB devices such as SPARK MAX on Linux unless the user was in the dialout group
+- Fixes crash when opening a MAXSpline Encoder with 1.1.0 firmware
 
 ## RHC2 1.4.4
 
@@ -221,13 +351,19 @@ A301 firmware downloads, update instructions, and the firmware changelog can be 
 
 ### SPARK MAX and SPARK Flex
 
-SPARK MAX and SPARK Flex firmware `v27.0.0` can be installed through RHC2, or downloaded directly:
+SPARK MAX and SPARK Flex firmware `v27.0.1` can be installed through RHC2, or downloaded directly:
 
-- [SPARK MAX v27.0.0](https://github.com/REVrobotics/REV-Software-Binaries/releases/download/sm-27.0.0/spark_max_27_0_0.dfu)
-- [SPARK Flex v27.0.0](https://github.com/REVrobotics/REV-Software-Binaries/releases/download/sf-27.0.0/spark_flex_27_0_0.dfu)
+- [SPARK MAX v27.0.1](https://github.com/REVrobotics/REV-Software-Binaries/releases/download/sm-27.0.1/spark_max_27_0_1.dfu)
+- [SPARK Flex v27.0.1](https://github.com/REVrobotics/REV-Software-Binaries/releases/download/sf-27.0.1/spark_flex_27_0_1.dfu)
 
 <details>
 <summary>Changelog</summary>
+
+#### SPARK MAX and SPARK Flex v27.0.1
+
+- (SPARK MAX only) Fixes Status 8 (setpoint) and Status 9 (MAXMotion setpoint) not turning on when requested by REVLib, which caused "Message not found" errors when reading the setpoint unless the frame was set to always on
+- Fixes MAXMotion Position Control briefly driving the wrong way, then snapping back to the setpoint, when a new motion starts while moving toward a lower setpoint at or above the max velocity
+- Fixes MAXMotion Position Control running past the setpoint and jumping back when the motor is moving too fast to stop before it. It now slows down, comes back, and settles on the setpoint
 
 #### SPARK MAX and SPARK Flex v27.0.0
 
@@ -246,18 +382,30 @@ SPARK MAX and SPARK Flex firmware `v27.0.0` can be installed through RHC2, or do
 
 </details>
 
-### Misc
+### MAXSpline Encoder
 
-Other than A301, SPARK MAX, and SPARK Flex, there are currently no new device versions for 2027. Please use the latest 2026 releases of firmware for your devices.
+MAXSpline Encoder firmware `v1.1.0` can be installed through RHC2, or downloaded directly:
+
+- [MAXSpline Encoder v1.1.0](https://github.com/REVrobotics/REV-Software-Binaries/releases/download/spline-1.1.0/SplineEncoder_1_1_0.dfu)
 
 <details>
-<summary>Latest firmware versions</summary>
+<summary>Changelog</summary>
 
-- SPARK Flex: `v27.0.0`
-- SPARK MAX: `v27.0.0`
-- Power Distribution Hub: `v26.1.3`
-- Pneumatic Hub: `v26.1.3`
-- Servo Hub: `v26.1.3`
-- MAXSpline Encoder: `v26.1.3`
+#### MAXSpline Encoder v1.1.0
+
+- Removes the angle, position, and velocity conversion factors and their commands
+- Replaces zero-centered mode with a range offset (-0.5 to +0.5) that shifts the absolute angle output window
+  - Existing zero-centered settings are converted to the equivalent range offset on update
+- Status 1 is now 3 bytes and reports the config generation, which steps whenever a parameter changes
+- Fixes 'Set Absolute Averaging Depth' rejecting valid requests
+- Improves handling of queued CAN commands
 
 </details>
+
+### Other Devices
+
+These devices do not have 2027 firmware yet. Use the latest 2026 release, which can be installed through RHC2:
+
+- Power Distribution Hub: `v26.1.4`
+- Pneumatic Hub: `v26.1.4`
+- Servo Hub: `v26.1.4`
